@@ -689,7 +689,7 @@
         try {
           const response = await fetch(SHEET_URL + "&cache=" + Date.now());
           const text = await response.text();
-          const lines = text.trim().split(/\r?\n/).slice(1);
+          const lines = text.trim().split(/\r?\n/);
 
           allData = lines
             .map((line) => {
