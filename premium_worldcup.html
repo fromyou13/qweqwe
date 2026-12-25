@@ -354,38 +354,6 @@
         white-space: nowrap;
       }
 
-      .check {
-        position: absolute;
-        left: 50%;
-        top: 38%;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        width: 200px;
-        height: 200px;
-        margin: -100px 0 0 -100px;
-        border: 10px solid var(--paper);
-        border-radius: 50%;
-        background: var(--card);
-      }
-
-      .check svg {
-        width: 56%;
-        height: 56%;
-      }
-
-      .selected .check {
-        display: flex;
-        animation: check-in 0.26s cubic-bezier(0.2, 0.9, 0.2, 1);
-      }
-
-      @keyframes check-in {
-        from {
-          opacity: 0;
-          transform: scale(1.9);
-        }
-      }
-
       /* 우승 */
       #result-area {
         max-width: 1680px;
@@ -616,12 +584,6 @@
           padding: 12px 8px 8px;
           font-size: 36px;
         }
-        .check {
-          width: 110px;
-          height: 110px;
-          margin: -55px 0 0 -55px;
-          border-width: 6px;
-        }
         #result-area {
           grid-template-columns: minmax(0, 1fr);
           align-content: start;
@@ -722,8 +684,6 @@
       const PICK_DELAY_MS = 1000;
       const ROUND_MODAL_DURATION_MS = 2000;
       const ROUND_SIZES = [4, 8, 16, 32];
-      const CHECK_SVG =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6"><path d="M4.5 12.5 10 18 20 6.5"/></svg>';
 
       const $ = (id) => document.getElementById(id);
 
@@ -936,11 +896,8 @@
 
       function renderCard(card, item) {
         card.classList.remove("selected", "not-selected", "is-picking");
-        const check = el("span", "check");
-        check.setAttribute("aria-hidden", "true");
-        check.innerHTML = CHECK_SVG;
         const name = el("span", "name-tag", item.name);
-        card.replaceChildren(createImageBox(item), name, check);
+        card.replaceChildren(createImageBox(item), name);
         fitText(name);
       }
 
