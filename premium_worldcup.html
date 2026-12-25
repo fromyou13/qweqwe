@@ -695,15 +695,16 @@
             .map((line) => {
               const fIdx = line.indexOf(",");
               const sIdx = line.indexOf(",", fIdx + 1);
-              if (fIdx === -1 || sIdx === -1) return null;
+              if (fIdx === -1) return null;
+              const nameEnd = sIdx === -1 ? line.length : sIdx;
               return {
                 category: line.substring(0, fIdx).replace(/"/g, "").trim(),
                 name: line
-                  .substring(fIdx + 1, sIdx)
+                  .substring(fIdx + 1, nameEnd)
                   .replace(/"/g, "")
                   .trim(),
                 image_url: line
-                  .substring(sIdx + 1)
+                  .substring(nameEnd + 1)
                   .replace(/"/g, "")
                   .trim(),
               };
