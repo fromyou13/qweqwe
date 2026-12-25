@@ -2,18 +2,27 @@
 업데이트: 2026-12-25
 
 ## 마지막 요청
-월드컵 시트를 새 구글 시트의 월드컵 탭으로 바꿔줘
-(https://docs.google.com/spreadsheets/d/e/2PACX-1vQDKhqco-cW24v9ZcNt3ZDaDLW7b0lIOdY6-Yh5YGY6DRqB4fTWvBfSG-ZGPw1o2RIdsZsVHguntlhV/pub?output=csv)
+"1번 좋고 첫번째 화면에 썸네일을 안 보이게 하고 첫번째 화면을 조금 수정해보자"
 
 ## 진행 상태
-완료 (커밋 안 함). premium_worldcup.html의 SHEET_URL을 `worldcup` 탭(gid=297127712)으로 교체.
-로컬 서버 + headless Chrome에서 과일/동물/이름 카테고리 표시 확인.
+premium_worldcup.html에 새 디자인 적용 완료, **커밋·배포 안 함(사용자 확인 대기)**
+- 색 1번 남색 #26407a + 자두 #8a2f5b, 바탕 #d5d9e2. 배치는 시안 A, 생김새는 시안 D
+- 첫 화면: 사진 없이 큰 제목 + 카테고리 이름을 크게 쓴 색 카드(개수 표시)
+- 추가: 이긴 상대 목록, "한 번 더 하기", "N번 고르면 끝", 사진 없거나 깨지면 첫 글자 표시, 결승도 1초 체크 표시
+- 제거: 눈 내리는 효과, 무지개 테두리, 이모지, 항목 수가 4/8/16/32와 같을 때의 중복 "전체" 버튼
+- headless 확인: 동물 8강, 과일 전체 40개(부전승 포함) 우승까지 진행, 1366/1920/휴대폰, 시트 오류 문구
+- 시안 캔버스: https://claude.ai/artifact/Xtd82sXZMy1eJCLbA16r7o (첫 화면은 예전 사진 버전 그대로)
 
 ## 다음 할 일
-- 선택 대기: 시트에 제목 행이 없어 첫 행(과일,사과)이 게임에서 빠짐.
-  시트 맨 위에 제목 행을 넣을지, 코드의 `.slice(1)`을 뺄지 (둘 중 하나만 해야 함)
+- 확인받으면 커밋·push → Vercel 자동 배포: https://qweqwe-rose.vercel.app/premium_worldcup.html
+- 시트에 "멜론"이 두 줄 있음 → 사용자가 시트에서 한 줄 지우면 됨
 
 ## 주의할 점
+- 월드컵 디자인 기준: 축구 요소 금지, 선거 요소(기호 번호, 투표용지, 도장, 후보/당선) 금지, 유치하거나 밋밋하면 안 됨
+- 거절된 방향: 초록/주황 색, 무대, 폴라로이드, 원색 반반, 깔끔한 앱 느낌(밋밋), 사진색 번짐 배경. 흑백+노랑 포스터는 A+D로 방향이 바뀌어 안 씀
+- 시트 첫 줄부터 전부 데이터로 읽음 → 맨 위에 제목 행을 넣으면 안 됨(제목이 카테고리로 나옴)
 - 월드컵 페이지는 파일을 더블클릭(file://)해서 열면 시트 로딩 오류가 남. 이전 주소도 같음. 로컬 서버나 배포 주소로 확인할 것.
 - 새 시트의 첫 탭은 catchmind라서 URL에 gid를 빼면 다른 데이터가 나옴.
 - 시트 열 순서: 카테고리, 이름, 이미지 주소
+- 시트를 고친 직후에는 구글이 옛 내용과 새 내용을 번갈아 보냄(2026-12-25 20:14 기준 이미지 주소 48개/0개가 섞여 나옴). 코드 문제가 아니니 몇 분 뒤 새로고침.
+- 시트: https://docs.google.com/spreadsheets/d/e/2PACX-1vQDKhqco-cW24v9ZcNt3ZDaDLW7b0lIOdY6-Yh5YGY6DRqB4fTWvBfSG-ZGPw1o2RIdsZsVHguntlhV/pub?gid=297127712&single=true&output=csv

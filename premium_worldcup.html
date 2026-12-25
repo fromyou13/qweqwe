@@ -3,21 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>프리미엄 이상형 월드컵</title>
+    <title>이상형 월드컵</title>
     <link rel="icon" href="favicons/worldcup.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap"
+    />
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
-
       :root {
-        --primary: #6366f1;
-        --primary-dark: #4f46e5;
-        --secondary: #ec4899;
-        --secondary-dark: #db2777;
-        --bg: #0a0a0f;
-        --bg-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
-        --card-bg: #ffffff;
-        --glass: rgba(255, 255, 255, 0.1);
-        --glass-border: rgba(255, 255, 255, 0.2);
+        --bg: #d5d9e2;
+        --ink: #1c2326;
+        --paper: #ffffff;
+        --navy: #26407a;
+        --plum: #8a2f5b;
+        --slate: #4a5160;
+        --shadow: 0 10px 24px rgba(30, 40, 45, 0.28);
+        --display: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+        --body: 'Noto Sans KR', sans-serif;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
       * {
@@ -26,637 +31,687 @@
         box-sizing: border-box;
       }
 
+      html,
       body {
-        font-family: 'Noto Sans KR', sans-serif;
+        overflow-x: clip;
+      }
+
+      body {
+        min-height: 100vh;
         background: var(--bg);
-        color: white;
-        min-height: 100vh;
-        overflow-x: hidden;
-        position: relative;
+        color: var(--ink);
+        font-family: var(--display);
+        word-break: keep-all;
       }
 
-      body::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: var(--bg-gradient);
-        z-index: -1;
+      h1,
+      h2 {
+        font-weight: inherit;
       }
 
-      body::after {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: 
-          radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-          radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
-        z-index: -1;
-        animation: pulse 8s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%, 100% { opacity: 0.5; }
-        50% { opacity: 0.8; }
-      }
-
-      .app-container {
-        width: 95%;
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 40px 20px;
-        text-align: center;
-        position: relative;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .restart-btn {
-        position: fixed;
-        top: 30px;
-        right: 30px;
-        padding: 14px 32px;
-        background: var(--glass);
-        border: 2px solid var(--glass-border);
-        border-radius: 50px;
-        color: white;
-        font-weight: 700;
-        font-size: 1rem;
+      button {
+        border: 0;
+        font: inherit;
+        color: inherit;
         cursor: pointer;
-        z-index: 9999;
-        backdrop-filter: blur(20px);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      }
-      .restart-btn:hover {
-        background: var(--secondary);
-        border-color: var(--secondary);
-        transform: translateY(-2px);
-        box-shadow: 0 12px 40px rgba(236, 72, 153, 0.4);
-      }
-
-      h1 {
-        font-size: 4rem;
-        font-weight: 900;
-        margin-bottom: 15px;
-        background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        letter-spacing: -2px;
-        text-shadow: 0 0 80px rgba(99, 102, 241, 0.5);
-        animation: glow 3s ease-in-out infinite;
-      }
-
-      @keyframes glow {
-        0%, 100% { filter: brightness(1); }
-        50% { filter: brightness(1.2); }
-      }
-
-      .sub-title {
-        color: #cbd5e1;
-        margin-bottom: 50px;
-        font-size: 1.3rem;
-        font-weight: 400;
-        opacity: 0.9;
-      }
-
-      .category-list,
-      .round-selector {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 25px;
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .btn-item {
-        padding: 45px 30px;
-        background: var(--glass);
-        border: 2px solid var(--glass-border);
-        border-radius: 24px;
-        cursor: pointer;
-        color: white;
-        font-weight: 700;
-        font-size: 1.5rem;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(20px);
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-      }
-
-      .btn-item::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-        transition: left 0.5s;
-      }
-
-      .btn-item:hover::before {
-        left: 100%;
-      }
-
-      .btn-item:hover {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-        border-color: transparent;
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
-      }
-
-      #game-area {
-        display: none;
-        width: 100%;
-        animation: fadeIn 0.6s ease;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      #round-title {
-        color: var(--secondary);
-        font-size: 2.2rem;
-        font-weight: 900;
-        margin-bottom: 30px;
-        text-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
-      }
-
-      .match-container {
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-        gap: 40px;
-        margin-top: 20px;
-        max-width: 1300px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .choice-card {
-        flex: 1;
-        background: var(--card-bg);
-        border-radius: 32px;
-        overflow: hidden;
-        cursor: pointer;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        border: 3px solid transparent;
-      }
-
-      .choice-card::before {
-        content: '';
-        position: absolute;
-        top: -2px;
-        left: -2px;
-        right: -2px;
-        bottom: -2px;
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        border-radius: 32px;
-        opacity: 0;
-        transition: opacity 0.4s;
-        z-index: -1;
-      }
-
-      .choice-card:hover {
-        transform: translateY(-15px) scale(1.03);
-        box-shadow: 0 30px 80px rgba(99, 102, 241, 0.5);
-      }
-
-      .choice-card:hover::before {
-        opacity: 1;
-      }
-
-      .choice-card.selected {
-        transform: translateY(-18px) scale(1.08);
-        border-color: #fbbf24;
-        box-shadow:
-          0 0 110px rgba(251, 191, 36, 0.85),
-          0 35px 100px rgba(236, 72, 153, 0.5);
-      }
-
-      .choice-card.not-selected {
-        opacity: 0.22;
-        filter: grayscale(1) blur(1px);
-        transform: translateY(18px) scale(0.92);
-      }
-
-      .choice-card.is-picking {
-        pointer-events: none;
-      }
-
-      .choice-card.selected .card-image {
-        transform: scale(1.09);
-      }
-
-      .choice-card.selected .name-tag {
-        background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
-        color: #78350f;
-      }
-
-      .image-wrapper {
-        width: 100%;
-        height: 65vh;
-        background: #000;
-        overflow: hidden;
-        position: relative;
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
       }
 
-      .card-image {
+      button:focus-visible {
+        outline: 5px solid var(--ink);
+        outline-offset: 4px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .screen {
         width: 100%;
-        height: 100%;
-        object-fit: contain;
-        transition: transform 0.4s;
+        max-width: 1800px;
+        min-height: 100vh;
+        margin: 0 auto;
       }
 
-      .choice-card:hover .card-image {
-        transform: scale(1.05);
+      .small-btn,
+      .main-btn {
+        font-family: var(--body);
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 0.15s, color 0.15s;
       }
 
-      .name-tag {
-        padding: 40px 30px;
-        color: #1e293b;
-        font-size: 2.5rem;
-        font-weight: 900;
-        background: white;
-        border-top: 3px solid #f1f5f9;
-        position: relative;
+      .small-btn:hover,
+      .main-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
       }
 
-      .vs-label {
+      .home-btn {
+        position: fixed;
+        top: 28px;
+        left: 56px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 18px;
+        background: var(--paper);
+        font-size: 18px;
+      }
+
+      body[data-screen='result'] .home-btn {
+        left: auto;
+        right: 72px;
+      }
+
+      /* 색 카드: 첫 화면, 라운드 선택 */
+      .tile {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: var(--navy);
+        color: var(--paper);
+        box-shadow: var(--shadow);
+        transition: transform 0.3s var(--ease);
+      }
+
+      .tile:nth-child(3n + 2) {
+        background: var(--plum);
+      }
+
+      .tile:nth-child(3n) {
+        background: var(--slate);
+      }
+
+      .tile:hover {
+        transform: translateY(-10px);
+      }
+
+      .tile-name {
+        flex: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 90px;
-        font-weight: 900;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        font-style: italic;
-        text-shadow: 0 0 40px rgba(236, 72, 153, 0.5);
-        animation: rotate 4s ease-in-out infinite;
-        position: relative;
+        width: 100%;
+        min-width: 0;
+        padding: 40px 20px 28px;
+        line-height: 1;
+        white-space: nowrap;
       }
 
-      @keyframes rotate {
-        0%, 100% { transform: rotate(-5deg); }
-        50% { transform: rotate(5deg); }
+      .tile-sub {
+        display: block;
+        width: 100%;
+        padding: 16px 10px 18px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-weight: 700;
+        font-size: 22px;
+        line-height: 1.4;
       }
 
-      #result-area {
-        display: none;
-        animation: resultReveal 0.45s ease-out both;
-        position: relative;
-        z-index: 2;
-      }
-
-      #result-area::before,
-      #result-area::after {
-        content: '';
-        position: absolute;
-        inset: -80px;
-        z-index: -1;
-        pointer-events: none;
-      }
-
-      #result-area::before {
-        background:
-          radial-gradient(circle at 50% 42%, rgba(251, 191, 36, 0.2), transparent 36%),
-          radial-gradient(circle at 50% 58%, rgba(236, 72, 153, 0.13), transparent 42%);
-      }
-
-      #result-area::after {
-        display: none;
-      }
-
-      @keyframes resultReveal {
-        0% {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-        100% {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      #winner-card-display {
+      /* 첫 화면 */
+      #category-area {
         display: flex;
+        flex-direction: column;
+        gap: 44px;
+        padding: 52px 72px 64px;
+      }
+
+      .title {
+        font-size: clamp(56px, 12.4vw, 230px);
+        line-height: 1;
+      }
+
+      .sub-title {
+        margin-top: 14px;
+        font-family: var(--body);
+        font-weight: 700;
+        font-size: 26px;
+        line-height: 1.5;
+      }
+
+      #category-buttons {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        grid-auto-rows: minmax(220px, 1fr);
+        gap: 28px;
+      }
+
+      #category-buttons .tile-name {
+        font-size: clamp(60px, 9vw, 150px);
+      }
+
+      /* 라운드 선택 */
+      #round-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
-        margin-top: 20px;
-        position: relative;
-        z-index: 2;
-      }
-
-      #winner-card-display .choice-card {
-        max-width: 700px;
-        border: 0;
-        background: var(--card-bg);
-        box-shadow:
-          0 0 90px rgba(251, 191, 36, 0.72),
-          0 35px 120px rgba(236, 72, 153, 0.55),
-          0 30px 80px rgba(99, 102, 241, 0.6);
-      }
-
-      #winner-card-display .choice-card::before {
-        --rainbow-angle: 0deg;
-        content: '';
-        position: absolute;
-        inset: 0;
-        padding: 5px;
-        border-radius: inherit;
-        background: conic-gradient(
-          from var(--rainbow-angle),
-          #ff3d8b,
-          #fbbf24,
-          #22c55e,
-          #38bdf8,
-          #8b5cf6,
-          #ff3d8b
-        );
-        opacity: 1;
-        pointer-events: none;
-        z-index: 3;
-        -webkit-mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: exclude;
-        animation: rainbow-border 3.5s linear infinite;
-      }
-
-      #winner-card-display .choice-card:hover {
-        transform: none;
-      }
-
-      #winner-card-display .choice-card:hover .card-image {
-        transform: none;
-      }
-
-      .snow-layer {
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        overflow: hidden;
-        contain: layout paint;
-      }
-
-      .snow-flake {
-        position: absolute;
-        top: var(--top);
-        width: var(--size);
-        height: var(--size);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.78);
-        opacity: var(--opacity);
-        animation: snow-drift var(--duration) ease-in-out var(--delay) infinite;
-        will-change: transform;
-      }
-
-      .winner-title {
-        color: inherit;
-        font-size: 3.5rem;
-        font-weight: 900;
-        margin-bottom: 40px;
-        text-shadow: 0 0 60px rgba(251, 191, 36, 0.6);
-        position: relative;
-        z-index: 2;
-      }
-
-      .winner-title-text {
-        color: transparent;
-        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #fbbf24 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: shine 2s ease-in-out infinite;
-      }
-
-      @keyframes shine {
-        0%, 100% { filter: brightness(1); }
-        50% { filter: brightness(1.3); }
-      }
-
-      @property --rainbow-angle {
-        syntax: '<angle>';
-        initial-value: 0deg;
-        inherits: false;
-      }
-
-      @keyframes rainbow-border {
-        to { --rainbow-angle: 360deg; }
-      }
-
-      @keyframes snow-drift {
-        0%, 100% {
-          transform: translate3d(0, 0, 0) scale(1);
-        }
-        25% {
-          transform: translate3d(var(--sway), var(--lift), 0) scale(1.06);
-        }
-        50% {
-          transform: translate3d(var(--drift), var(--drop), 0) scale(0.94);
-        }
-        75% {
-          transform: translate3d(calc(var(--sway) * -1), calc(var(--lift) * -0.55), 0) scale(1.03);
-        }
+        gap: 48px;
+        padding: 96px 72px 56px;
       }
 
       #selected-cat-name {
-        color: var(--primary);
-        font-size: 2.8rem;
-        font-weight: 900;
-        margin-bottom: 10px;
-        text-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+        max-width: 100%;
+        font-size: clamp(44px, 6.4vw, 104px);
+        line-height: 1.15;
+        text-align: center;
       }
 
+      #round-buttons {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 300px);
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+      }
+
+      #round-buttons .tile-name {
+        padding: 58px 12px 40px;
+        font-size: 92px;
+      }
+
+      /* 대결 */
+      #game-area {
+        height: 100vh;
+        min-height: 600px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+        gap: 20px;
+        padding: 104px 56px 48px;
+      }
+
+      .status {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        z-index: 4;
+        display: flex;
+        max-width: 60vw;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 34px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .status span {
+        padding: 22px 26px 16px;
+      }
+
+      #status-cat {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      #status-round {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .vs-label {
+        align-self: center;
+        justify-self: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 150px;
+        height: 150px;
+        padding-top: 6px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 68px;
+        line-height: 1;
+      }
+
+      .choice-card {
+        --card: var(--navy);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        background: var(--card);
+        color: var(--paper);
+        box-shadow: var(--shadow);
+        transition: transform 0.3s var(--ease), opacity 0.3s;
+      }
+
+      #right-card {
+        --card: var(--plum);
+      }
+
+      .choice-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .choice-card.selected {
+        transform: scale(1.04);
+      }
+
+      .choice-card.not-selected {
+        opacity: 0.38;
+        transform: scale(0.94);
+      }
+
+      .is-picking {
+        pointer-events: none;
+      }
+
+      .image-wrapper {
+        position: relative;
+        display: block;
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        overflow: hidden;
+        border-bottom: 6px solid var(--paper);
+      }
+
+      .image-wrapper.has-image {
+        background: var(--paper);
+      }
+
+      .card-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: 50% 30%;
+      }
+
+      .card-image.fill {
+        object-fit: cover;
+      }
+
+      .initial {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: min(34vh, 24vw);
+        line-height: 1;
+      }
+
+      .name-tag {
+        display: block;
+        width: 100%;
+        padding: 26px 16px 18px;
+        font-size: 96px;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .check {
+        position: absolute;
+        left: 50%;
+        top: 38%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 200px;
+        height: 200px;
+        margin: -100px 0 0 -100px;
+        border: 10px solid var(--paper);
+        border-radius: 50%;
+        background: var(--card);
+      }
+
+      .check svg {
+        width: 56%;
+        height: 56%;
+      }
+
+      .selected .check {
+        display: flex;
+        animation: check-in 0.26s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+
+      @keyframes check-in {
+        from {
+          opacity: 0;
+          transform: scale(1.9);
+        }
+      }
+
+      /* 우승 */
+      #result-area {
+        max-width: 1680px;
+        min-height: max(100vh, 600px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 64px;
+        align-items: center;
+        padding: 44px 72px;
+      }
+
+      .winner-card {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 88px);
+        min-height: 512px;
+        min-width: 0;
+        background: var(--navy);
+        color: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .winner-card .name-tag {
+        font-size: 120px;
+      }
+
+      .winner-title {
+        color: var(--navy);
+        font-size: 168px;
+        line-height: 1;
+      }
+
+      .path-title {
+        margin: 28px 0 14px;
+        font-family: var(--body);
+        font-weight: 700;
+        font-size: 24px;
+      }
+
+      #winner-path {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: max(260px, calc(100vh - 470px));
+        list-style: none;
+      }
+
+      #winner-path li {
+        flex: 0 1 80px;
+        min-height: 40px;
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 22px;
+        padding-right: 24px;
+        background: var(--paper);
+        font-size: 32px;
+        line-height: 1.1;
+      }
+
+      #winner-path .image-wrapper {
+        height: 100%;
+        border: 0;
+        background: var(--plum);
+        color: var(--paper);
+      }
+
+      #winner-path .card-image {
+        object-fit: cover;
+      }
+
+      #winner-path .initial {
+        font-size: 34px;
+      }
+
+      .path-name {
+        padding-top: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .path-round {
+        font-family: var(--body);
+        font-weight: 700;
+        font-size: 20px;
+      }
+
+      .main-btn {
+        min-height: 64px;
+        padding: 0 34px;
+        background: var(--plum);
+        color: var(--paper);
+        font-size: 24px;
+      }
+
+      #again-btn {
+        margin-top: 26px;
+      }
+
+      /* 다음 라운드 안내 */
       .round-modal {
         position: fixed;
         inset: 0;
-        z-index: 1000;
+        z-index: 10;
         display: none;
         align-items: center;
         justify-content: center;
         padding: 24px;
-        background: rgba(5, 8, 22, 0.78);
-        backdrop-filter: blur(12px);
+        background: var(--navy);
+        color: var(--paper);
+        text-align: center;
       }
 
       .round-modal.show {
         display: flex;
-        animation: fadeIn 0.25s ease both;
-      }
-
-      .round-modal-content {
-        width: min(520px, 100%);
-        padding: 48px 36px 38px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        border-radius: 30px;
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.98), rgba(49, 46, 129, 0.96));
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55), 0 0 60px rgba(99, 102, 241, 0.28);
-        text-align: center;
-        animation: roundModalPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-      }
-
-      .round-modal-kicker {
-        margin-bottom: 12px;
-        color: #c7d2fe;
-        font-size: 0.9rem;
-        font-weight: 800;
-        letter-spacing: 0.22em;
       }
 
       #round-modal-title {
-        margin: 0;
-        color: white;
-        font-size: clamp(3rem, 10vw, 5rem);
+        font-size: clamp(130px, 24vw, 400px);
         line-height: 1;
-        text-shadow: 0 0 38px rgba(236, 72, 153, 0.65);
+        white-space: nowrap;
       }
 
       #round-modal-description {
-        margin: 20px 0 30px;
-        color: #e2e8f0;
-        font-size: 1.05rem;
-        font-weight: 600;
+        margin: 12px 0 34px;
+        font-family: var(--body);
+        font-weight: 700;
+        font-size: 28px;
       }
 
-      .round-modal-button {
-        width: 100%;
-        padding: 16px 24px;
-        border: 0;
-        border-radius: 16px;
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        color: white;
-        font: inherit;
-        font-size: 1.1rem;
-        font-weight: 900;
-        cursor: pointer;
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-        box-shadow: 0 12px 30px rgba(99, 102, 241, 0.38);
-        transition: transform 0.2s ease, filter 0.2s ease;
+      #round-modal-button {
+        background: var(--paper);
+        color: var(--ink);
       }
 
-      .round-modal-button:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.12);
+      #round-modal-button:hover {
+        background: var(--ink);
+        color: var(--paper);
       }
 
-      @keyframes roundModalPop {
-        from { opacity: 0; transform: scale(0.86) translateY(18px); }
-        to { opacity: 1; transform: scale(1) translateY(0); }
+      #round-modal-button:focus-visible {
+        outline-color: var(--paper);
       }
 
-      @media (max-width: 1024px) {
-        h1 {
-          font-size: 3rem;
+      @media (max-width: 1100px) {
+        .winner-title {
+          font-size: 110px;
         }
-        .match-container {
-          flex-direction: column;
-          gap: 30px;
+        #result-area {
+          gap: 40px;
+          padding: 44px 40px;
         }
-        .vs-label {
-          font-size: 60px;
-          transform: rotate(90deg);
-        }
-        .image-wrapper {
-          height: 50vh;
-        }
-        .name-tag {
-          font-size: 2rem;
-          padding: 30px 20px;
+        .home-btn {
+          left: 40px;
         }
       }
 
-      @media (max-width: 640px) {
-        h1 {
-          font-size: 2.2rem;
+      @media (max-width: 860px) {
+        #category-area {
+          gap: 28px;
+          padding: 36px 20px 28px;
+        }
+        .title {
+          font-size: 15.4vw;
         }
         .sub-title {
-          font-size: 1rem;
+          margin-top: 8px;
+          font-size: 19px;
         }
-        .btn-item {
-          font-size: 1.2rem;
-          padding: 35px 20px;
+        #category-buttons {
+          grid-template-columns: minmax(0, 1fr);
+          grid-auto-rows: minmax(150px, 1fr);
+          gap: 16px;
         }
-        .restart-btn {
-          top: 20px;
-          right: 20px;
-          padding: 12px 24px;
-          font-size: 0.9rem;
+        #category-buttons .tile-name {
+          padding: 28px 16px 18px;
+          font-size: 68px;
+        }
+        .tile-sub {
+          padding: 10px;
+          font-size: 18px;
+        }
+        #round-area {
+          gap: 28px;
+          padding: 40px 20px 96px;
+        }
+        #round-buttons {
+          grid-auto-flow: row;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+        #round-buttons .tile:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
+        #round-buttons .tile-name {
+          padding: 30px 8px 20px;
+          font-size: 60px;
+        }
+        .home-btn,
+        body[data-screen='result'] .home-btn {
+          top: auto;
+          right: auto;
+          bottom: 16px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        body[data-screen='result'] {
+          position: relative;
+        }
+        body[data-screen='result'] .home-btn {
+          position: absolute;
+        }
+        .status {
+          max-width: 100vw;
+          font-size: 26px;
+        }
+        #game-area {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 16px;
+          padding: 84px 24px 84px;
+        }
+        .vs-label {
+          display: none;
+        }
+        .name-tag {
+          padding: 12px 8px 8px;
+          font-size: 36px;
+        }
+        .check {
+          width: 110px;
+          height: 110px;
+          margin: -55px 0 0 -55px;
+          border-width: 6px;
+        }
+        #result-area {
+          grid-template-columns: minmax(0, 1fr);
+          align-content: start;
+          gap: 20px;
+          padding: 20px 20px 90px;
+        }
+        .winner-card {
+          height: 46vh;
+          min-height: 300px;
+        }
+        .winner-card .name-tag {
+          font-size: 56px;
         }
         .winner-title {
-          font-size: 2.5rem;
+          font-size: 72px;
+        }
+        .path-title {
+          margin: 12px 0 10px;
+          font-size: 20px;
+        }
+        #winner-path {
+          max-height: none;
+        }
+        #winner-path li {
+          flex: none;
+          height: 60px;
+          font-size: 26px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
         }
       }
     </style>
   </head>
-  <body>
-    <button class="restart-btn" onclick="location.reload()">🏠 HOME</button>
+  <body data-screen="category">
+    <button id="home-btn" class="small-btn home-btn" type="button" hidden>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M3 11.5 12 4l9 7.5" />
+        <path d="M6 10v10h12V10" />
+      </svg>
+      처음으로
+    </button>
 
-    <div class="app-container">
-      <div id="category-area">
-        <h1>🏆 이상형 월드컵</h1>
-        <p id="loading-text" class="sub-title">시트 데이터를 로드하고 있습니다...</p>
-        <div id="category-buttons" class="category-list"></div>
-      </div>
-
-      <div id="round-area" style="display: none">
-        <h2 id="selected-cat-name">카테고리</h2>
-        <p class="sub-title">진행할 라운드를 선택해 주세요</p>
-        <div id="round-buttons" class="round-selector"></div>
-      </div>
-
-      <div id="game-area">
-        <h2 id="round-title">라운드 정보</h2>
-        <div class="match-container">
-          <div id="left-card" class="choice-card" onclick="pick(0)"></div>
-          <div class="vs-label">VS</div>
-          <div id="right-card" class="choice-card" onclick="pick(1)"></div>
+    <main>
+      <section id="category-area" class="screen">
+        <div>
+          <h1 class="title">이상형 월드컵</h1>
+          <p id="loading-text" class="sub-title" role="status">시트를 불러오는 중이에요</p>
         </div>
-      </div>
+        <div id="category-buttons"></div>
+      </section>
 
-      <div id="result-area">
-        <h1 class="winner-title"><span class="winner-title-text">FINAL WINNER</span></h1>
-        <div id="winner-card-display"></div>
-      </div>
-    </div>
+      <section id="round-area" class="screen" hidden>
+        <h2 id="selected-cat-name">카테고리</h2>
+        <div id="round-buttons"></div>
+      </section>
+
+      <section id="game-area" class="screen" hidden>
+        <div class="status">
+          <span id="status-cat"></span>
+          <span id="status-round"></span>
+          <span id="status-progress"></span>
+        </div>
+        <button id="left-card" class="choice-card" type="button"></button>
+        <span class="vs-label" aria-hidden="true">VS</span>
+        <button id="right-card" class="choice-card" type="button"></button>
+      </section>
+
+      <section id="result-area" class="screen" hidden>
+        <div id="winner-card" class="winner-card"></div>
+        <div>
+          <h2 class="winner-title">우승</h2>
+          <div id="path-box">
+            <h3 class="path-title">이긴 상대</h3>
+            <ul id="winner-path"></ul>
+          </div>
+          <button id="again-btn" class="main-btn" type="button">한 번 더 하기</button>
+        </div>
+      </section>
+    </main>
 
     <div id="round-modal" class="round-modal" role="dialog" aria-modal="true" aria-labelledby="round-modal-title">
-      <div class="round-modal-content">
-        <div class="round-modal-kicker">NEXT ROUND</div>
+      <div>
         <h2 id="round-modal-title">16강</h2>
-        <p id="round-modal-description">8개의 대결이 시작됩니다.</p>
-        <button id="round-modal-button" class="round-modal-button" type="button">대결 시작</button>
+        <p id="round-modal-description"></p>
+        <button id="round-modal-button" class="main-btn" type="button">바로 시작</button>
       </div>
     </div>
 
@@ -664,30 +719,112 @@
       const SHEET_URL =
         "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDKhqco-cW24v9ZcNt3ZDaDLW7b0lIOdY6-Yh5YGY6DRqB4fTWvBfSG-ZGPw1o2RIdsZsVHguntlhV/pub?gid=297127712&single=true&output=csv";
 
-      let allData = [];
-      let selectedList = [];
-      let currentRoundItems = [];
-      let nextRoundItems = [];
-      let matchIdx = 0;
-      let isPicking = false;
-      let pendingWinnerCard = null;
-      let roundModalTimer = null;
       const PICK_DELAY_MS = 1000;
       const ROUND_MODAL_DURATION_MS = 2000;
+      const ROUND_SIZES = [4, 8, 16, 32];
+      const CHECK_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6"><path d="M4.5 12.5 10 18 20 6.5"/></svg>';
+
+      const $ = (id) => document.getElementById(id);
+
+      let allData = [];
+      let selectedList = [];
+      let currentCategory = "";
+      let currentRoundItems = [];
+      let nextRoundItems = [];
+      let matchLog = [];
+      let matchIdx = 0;
+      let isPicking = false;
+      let roundModalTimer = null;
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function showScreen(name) {
+        ["category", "round", "game", "result"].forEach((key) => {
+          $(`${key}-area`).hidden = key !== name;
+        });
+        $("home-btn").hidden = name === "category";
+        document.body.dataset.screen = name;
+        window.scrollTo(0, 0);
+      }
+
+      function hasImage(item) {
+        return !!item.image_url && item.image_url.startsWith("http");
+      }
 
       function getSafeImageUrl(url) {
-        if (!url || !url.startsWith("http")) return "https://via.placeholder.com/800x600?text=No+Image";
-
-        if (url.includes(".webp") || url.includes(".jpg") || url.includes(".png")) {
-          return url;
-        }
-
+        if (url.includes(".webp") || url.includes(".jpg") || url.includes(".png")) return url;
         return `https://wsrv.nl/?url=${encodeURIComponent(url)}&fit=contain&we=1`;
+      }
+
+      // 많이 잘리지 않는 사진은 칸을 채우고, 나머지는 전체가 보이게 둔다.
+      function fitImage(img) {
+        const box = img.parentElement;
+        if (!box || !img.naturalWidth || !box.clientHeight) return;
+        const ratio = img.naturalWidth / img.naturalHeight / (box.clientWidth / box.clientHeight);
+        img.classList.toggle("fill", ratio > 0.7 && ratio < 1.4);
+      }
+
+      function createImageBox(item) {
+        const box = el("span", "image-wrapper");
+        const showInitial = () => {
+          box.classList.remove("has-image");
+          const initial = el("span", "initial", [...item.name][0]);
+          initial.setAttribute("aria-hidden", "true");
+          box.replaceChildren(initial);
+        };
+        if (!hasImage(item)) {
+          showInitial();
+          return box;
+        }
+        const img = el("img", "card-image");
+        img.alt = "";
+        img.referrerPolicy = "no-referrer";
+        img.onload = () => fitImage(img);
+        img.onerror = () => {
+          img.onerror = showInitial;
+          img.src = `https://wsrv.nl/?url=${encodeURIComponent(item.image_url)}&w=800&we=1`;
+        };
+        box.classList.add("has-image");
+        box.append(img);
+        img.src = getSafeImageUrl(item.image_url);
+        return box;
+      }
+
+      // 긴 이름은 한 줄에 들어갈 때까지 글자를 줄인다.
+      function fitText(node) {
+        node.style.fontSize = "";
+        let size = parseFloat(getComputedStyle(node).fontSize);
+        while (node.scrollWidth > node.clientWidth && size > 18) {
+          size -= 2;
+          node.style.fontSize = `${size}px`;
+        }
+      }
+
+      function refit() {
+        document.querySelectorAll(".name-tag, .tile-name").forEach((node) => {
+          if (node.clientWidth) fitText(node);
+        });
+        document.querySelectorAll("#game-area .card-image, #winner-card .card-image").forEach(fitImage);
+      }
+
+      function createTile(name, sub, onClick) {
+        const tile = el("button", "tile");
+        tile.type = "button";
+        tile.append(el("span", "tile-name", name), el("span", "tile-sub", sub));
+        tile.onclick = onClick;
+        return tile;
       }
 
       async function init() {
         try {
           const response = await fetch(SHEET_URL + "&cache=" + Date.now());
+          if (!response.ok) throw new Error(`시트 응답 ${response.status}`);
           const text = await response.text();
           const lines = text.trim().split(/\r?\n/);
 
@@ -711,81 +848,69 @@
             })
             .filter((item) => item && item.name);
 
-          document.getElementById("loading-text").style.display = "none";
+          $("loading-text").textContent = "둘 중 더 마음에 드는 쪽을 고르세요";
           renderCategories();
         } catch (e) {
-          document.getElementById("loading-text").innerText = "데이터 로딩 중 오류가 발생했습니다.";
+          $("loading-text").textContent = "시트를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.";
         }
       }
 
       function renderCategories() {
         const categories = [...new Set(allData.map((d) => d.category))];
-        const container = document.getElementById("category-buttons");
-        container.innerHTML = "";
-        categories.forEach((cat) => {
-          const btn = document.createElement("div");
-          btn.className = "btn-item";
-          btn.innerText = cat;
-          btn.onclick = () => showRounds(cat);
-          container.appendChild(btn);
-        });
+        $("category-buttons").replaceChildren(
+          ...categories.map((cat) => {
+            const count = allData.filter((d) => d.category === cat).length;
+            return createTile(cat, `${count}개`, () => showRounds(cat));
+          })
+        );
+        refit();
       }
 
       function showRounds(cat) {
+        currentCategory = cat;
         selectedList = allData.filter((d) => d.category === cat).map((i) => ({ ...i }));
-        document.getElementById("category-area").style.display = "none";
-        document.getElementById("round-area").style.display = "block";
-        document.getElementById("selected-cat-name").innerText = cat;
+        const total = selectedList.length;
+        $("selected-cat-name").textContent = `${cat}, 몇 강부터?`;
 
-        const rb = document.getElementById("round-buttons");
-        rb.innerHTML = "";
-        [4, 8, 16, 32].forEach((num) => {
-          if (selectedList.length >= num) {
-            const b = document.createElement("div");
-            b.className = "btn-item";
-            b.innerText = num + "강";
-            b.onclick = () => startGame(num);
-            rb.appendChild(b);
-          }
-        });
-        const allB = document.createElement("div");
-        allB.className = "btn-item";
-        allB.innerText = `전체 시작 (${selectedList.length}명)`;
-        allB.style.border = "2px solid var(--primary)";
-        allB.onclick = () => startGame(selectedList.length);
-        rb.appendChild(allB);
+        const tiles = ROUND_SIZES.filter((num) => total >= num).map((num) =>
+          createTile(`${num}강`, `${num - 1}번 고르면 끝`, () => startGame(num))
+        );
+        if (!ROUND_SIZES.includes(total)) {
+          tiles.push(createTile("전체", `${total}개, ${total - 1}번 고르면 끝`, () => startGame(total)));
+        }
+        $("round-buttons").replaceChildren(...tiles);
+        showScreen("round");
+        refit();
       }
 
       function startGame(count) {
         currentRoundItems = selectedList.sort(() => Math.random() - 0.5).slice(0, count);
-        document.getElementById("round-area").style.display = "none";
-        document.getElementById("game-area").style.display = "block";
-        matchIdx = 0;
         nextRoundItems = [];
+        matchLog = [];
+        matchIdx = 0;
+        isPicking = false;
+        showScreen("game");
         showMatch();
       }
 
       function getRoundName(total) {
-        return total === 2 ? "🥇 결승" : `${total}강`;
+        return total === 2 ? "결승" : `${total}강`;
       }
 
       function showRoundModal() {
-        const modal = document.getElementById("round-modal");
-        const button = document.getElementById("round-modal-button");
         const total = currentRoundItems.length;
-        document.getElementById("round-modal-title").innerText = getRoundName(total);
-        document.getElementById("round-modal-description").innerText =
-          total === 2 ? "최종 우승자를 결정합니다." : `${Math.floor(total / 2)}개의 대결이 시작됩니다.`;
-        modal.classList.add("show");
-        button.focus();
+        $("round-modal-title").textContent = getRoundName(total);
+        $("round-modal-description").textContent =
+          total === 2 ? "마지막 한 번만 고르면 끝나요" : `${Math.floor(total / 2)}번 더 고르면 다음 라운드예요`;
+        $("round-modal").classList.add("show");
+        $("round-modal-button").focus({ preventScroll: true });
 
         clearTimeout(roundModalTimer);
-        button.onclick = closeRoundModal;
         roundModalTimer = setTimeout(closeRoundModal, ROUND_MODAL_DURATION_MS);
       }
 
       function closeRoundModal() {
-        const modal = document.getElementById("round-modal");
+        const modal = $("round-modal");
         if (!modal.classList.contains("show")) return;
 
         clearTimeout(roundModalTimer);
@@ -796,59 +921,41 @@
 
       function showMatch() {
         const total = currentRoundItems.length;
+        // 홀수일 때 마지막 한 개는 부전승
         if (matchIdx * 2 === total - 1) {
           nextRoundItems.push(currentRoundItems[matchIdx * 2]);
           finishRound();
           return;
         }
-        const roundName = getRoundName(total);
-        document.getElementById("round-title").innerText = `${roundName} (${matchIdx + 1}/${Math.floor(total / 2)})`;
-        renderCard(document.getElementById("left-card"), currentRoundItems[matchIdx * 2]);
-        renderCard(document.getElementById("right-card"), currentRoundItems[matchIdx * 2 + 1]);
+        $("status-cat").textContent = currentCategory;
+        $("status-round").textContent = getRoundName(total);
+        $("status-progress").textContent = `${matchIdx + 1} / ${Math.floor(total / 2)}`;
+        renderCard($("left-card"), currentRoundItems[matchIdx * 2]);
+        renderCard($("right-card"), currentRoundItems[matchIdx * 2 + 1]);
       }
 
-      function renderCard(cardElement, item) {
-        cardElement.classList.remove("selected", "not-selected", "is-picking");
-        cardElement.innerHTML = `
-            <div class="image-wrapper">
-                <img class="card-image" 
-                     src="${getSafeImageUrl(item.image_url)}" 
-                     referrerpolicy="no-referrer"
-                     onerror="this.onerror=null; this.src='https://wsrv.nl/?url='+encodeURIComponent('${item.image_url}')+'&w=800&we=1';">
-            </div>
-            <div class="name-tag">${item.name}</div>
-        `;
+      function renderCard(card, item) {
+        card.classList.remove("selected", "not-selected", "is-picking");
+        const check = el("span", "check");
+        check.setAttribute("aria-hidden", "true");
+        check.innerHTML = CHECK_SVG;
+        const name = el("span", "name-tag", item.name);
+        card.replaceChildren(createImageBox(item), name, check);
+        fitText(name);
       }
 
       function pick(side) {
         if (isPicking) return;
-
-        const isFinalMatch = currentRoundItems.length === 2;
-        if (isFinalMatch) {
-          const selectedCard = document.getElementById(side === 0 ? "left-card" : "right-card");
-          pendingWinnerCard = selectedCard.cloneNode(true);
-          pendingWinnerCard.removeAttribute("id");
-          pendingWinnerCard.classList.remove("selected", "not-selected", "is-picking");
-          nextRoundItems.push(currentRoundItems[matchIdx * 2 + side]);
-          matchIdx++;
-          finishRound();
-          return;
-        }
-
         isPicking = true;
 
-        const leftCard = document.getElementById("left-card");
-        const rightCard = document.getElementById("right-card");
-        const selectedCard = side === 0 ? leftCard : rightCard;
-        const rejectedCard = side === 0 ? rightCard : leftCard;
-
-        leftCard.classList.add("is-picking");
-        rightCard.classList.add("is-picking");
-        selectedCard.classList.add("selected");
-        rejectedCard.classList.add("not-selected");
+        const cards = [$("left-card"), $("right-card")];
+        cards.forEach((card, i) => card.classList.add("is-picking", i === side ? "selected" : "not-selected"));
 
         setTimeout(() => {
-          nextRoundItems.push(currentRoundItems[matchIdx * 2 + side]);
+          const winner = currentRoundItems[matchIdx * 2 + side];
+          const loser = currentRoundItems[matchIdx * 2 + 1 - side];
+          matchLog.push({ round: getRoundName(currentRoundItems.length), winner, loser });
+          nextRoundItems.push(winner);
           matchIdx++;
           isPicking = false;
 
@@ -859,18 +966,7 @@
 
       function finishRound() {
         if (nextRoundItems.length === 1) {
-          document.getElementById("game-area").style.display = "none";
-          document.getElementById("result-area").style.display = "block";
-          const winnerDisplay = document.getElementById("winner-card-display");
-          winnerDisplay.innerHTML = "";
-          const winnerCard = pendingWinnerCard || document.createElement("div");
-          winnerCard.className = "choice-card";
-          winnerCard.removeAttribute("onclick");
-          winnerCard.style.maxWidth = "700px";
-          if (!pendingWinnerCard) renderCard(winnerCard, nextRoundItems[0]);
-          winnerDisplay.appendChild(winnerCard);
-          pendingWinnerCard = null;
-          startSnowfall();
+          showWinner(nextRoundItems[0]);
         } else {
           currentRoundItems = [...nextRoundItems].sort(() => Math.random() - 0.5);
           nextRoundItems = [];
@@ -879,46 +975,30 @@
         }
       }
 
-      function startSnowfall() {
-        document.querySelector(".snow-layer")?.remove();
+      function showWinner(winner) {
+        showScreen("result");
+        const name = el("span", "name-tag", winner.name);
+        $("winner-card").replaceChildren(createImageBox(winner), name);
+        fitText(name);
 
-        const snowLayer = document.createElement("div");
-        snowLayer.className = "snow-layer";
-        document.body.appendChild(snowLayer);
-        addSnowflakes(snowLayer, 115);
+        const beaten = matchLog.filter((m) => m.winner === winner);
+        $("path-box").hidden = beaten.length === 0;
+        $("winner-path").replaceChildren(
+          ...beaten.map((m) => {
+            const row = el("li");
+            row.append(createImageBox(m.loser), el("span", "path-name", m.loser.name), el("span", "path-round", m.round));
+            return row;
+          })
+        );
       }
 
-      function addSnowflakes(snowLayer, count) {
-        const fragment = document.createDocumentFragment();
-
-        for (let i = 0; i < count; i++) {
-          const flake = document.createElement("span");
-          const size = 3 + Math.random() * 6;
-          const left = Math.random() * 100;
-          const top = Math.random() * 100;
-          const drift = (Math.random() - 0.5) * 300;
-          const sway = (Math.random() - 0.5) * 190;
-          const lift = -34 - Math.random() * 76;
-          const drop = 30 + Math.random() * 78;
-          const duration = 11 + Math.random() * 13;
-          const delay = Math.random() * -duration;
-
-          flake.className = "snow-flake";
-          flake.style.left = `${left}%`;
-          flake.style.setProperty("--top", `${top}%`);
-          flake.style.setProperty("--size", `${size}px`);
-          flake.style.setProperty("--drift", `${drift}px`);
-          flake.style.setProperty("--sway", `${sway}px`);
-          flake.style.setProperty("--lift", `${lift}px`);
-          flake.style.setProperty("--drop", `${drop}px`);
-          flake.style.setProperty("--duration", `${duration}s`);
-          flake.style.setProperty("--delay", `${delay}s`);
-          flake.style.setProperty("--opacity", 0.24 + Math.random() * 0.48);
-          fragment.appendChild(flake);
-        }
-
-        snowLayer.appendChild(fragment);
-      }
+      $("home-btn").onclick = () => location.reload();
+      $("again-btn").onclick = () => showRounds(currentCategory);
+      $("left-card").onclick = () => pick(0);
+      $("right-card").onclick = () => pick(1);
+      $("round-modal-button").onclick = closeRoundModal;
+      window.addEventListener("resize", refit);
+      document.fonts?.ready.then(refit);
 
       init();
     </script>
