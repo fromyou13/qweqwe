@@ -7,7 +7,7 @@
     <link rel="icon" href="favicons/archive.svg" type="image/svg+xml" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
     <style>
       body {
         font-family: "Pretendard", sans-serif;
@@ -36,7 +36,7 @@
       }
     </style>
   </head>
-  <body class="h-screen overflow-hidden p-4 md:p-6 lg:p-8">
+  <body class="min-h-screen p-4 md:p-6 lg:p-8">
     <header class="mx-auto mb-5 flex max-w-6xl items-center justify-between gap-4">
       <div>
         <div class="mb-2 inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700">
@@ -57,7 +57,7 @@
           <h2 class="category-title text-xl font-black text-slate-800">Learning & Production</h2>
           <span class="text-xs font-bold text-slate-400">5 ITEMS</span>
         </div>
-        <div class="grid grid-cols-5 gap-3">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           <a href="char_count.html" class="glass-card flex min-h-[132px] flex-col justify-between rounded-2xl p-4">
             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-2xl text-orange-600 shadow-sm">
               <i class="fa-solid fa-pen-nib"></i>
@@ -73,8 +73,8 @@
               <i class="fa-solid fa-display"></i>
             </div>
             <div>
-              <h3 class="text-base font-black text-slate-900">영어 4지선다</h3>
-              <p class="mt-1 text-xs font-semibold text-slate-500">수업용 문제 연습</p>
+              <h3 class="text-base font-black text-slate-900">영어 4선 판서</h3>
+              <p class="mt-1 text-xs font-semibold text-slate-500">수업용 영어 쓰기 줄</p>
             </div>
           </a>
 
@@ -115,7 +115,7 @@
           <h2 class="category-title text-xl font-black text-slate-800">Games & Entertainment</h2>
           <span class="text-xs font-bold text-slate-400">4 ITEMS</span>
         </div>
-        <div class="grid grid-cols-4 gap-3">
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <a href="tetris.html" class="glass-card flex min-h-[132px] flex-col justify-between rounded-2xl p-4">
             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 text-2xl text-rose-600 shadow-sm">
               <i class="fa-solid fa-gamepad"></i>

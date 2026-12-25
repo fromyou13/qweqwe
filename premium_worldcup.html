@@ -107,6 +107,20 @@
         right: 72px;
       }
 
+      .exit-link {
+        position: absolute;
+        top: 28px;
+        right: 72px;
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 18px;
+        background: var(--paper);
+        color: inherit;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
       /* 색 카드: 첫 화면, 라운드 선택 */
       .tile {
         display: flex;
@@ -537,6 +551,10 @@
           padding: 10px;
           font-size: 18px;
         }
+        .exit-link {
+          position: static;
+          align-self: center;
+        }
         #round-area {
           gap: 28px;
           padding: 40px 20px 96px;
@@ -638,6 +656,7 @@
           <p id="loading-text" class="sub-title" role="status">시트를 불러오는 중이에요</p>
         </div>
         <div id="category-buttons"></div>
+        <a class="small-btn exit-link" href="index.html">나가기</a>
       </section>
 
       <section id="round-area" class="screen" hidden>

@@ -502,12 +502,103 @@
         color: #94a3b8;
       }
 
+      .exit-link {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 10;
+        padding: 10px 18px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #4c51bf;
+        font-weight: 900;
+        text-decoration: none;
+      }
+
+      .btn-only {
+        background: white;
+        color: #4c51bf;
+      }
+
+      .btn-only.active {
+        background: #dc2626;
+        color: white;
+      }
+
+      /* 크롬북처럼 낮은 화면: 버튼까지 한 화면에 보이게 줄인다. */
+      @media (min-width: 769px) and (max-height: 800px) {
+        .settings-section {
+          margin-top: 20px;
+        }
+        .setup-screen,
+        .welcome-screen {
+          padding: 24px 30px;
+        }
+        .welcome-icon {
+          font-size: 4em;
+          margin-bottom: 8px;
+        }
+        .welcome-title {
+          font-size: 2.4em;
+        }
+        .welcome-subtitle,
+        .feature-grid {
+          margin-bottom: 26px;
+        }
+        .feature-item {
+          padding: 16px;
+        }
+        .exit-link {
+          top: 8px;
+        }
+        .header {
+          padding: 12px;
+        }
+        .header h1 {
+          margin-bottom: 0;
+          font-size: 1.5em;
+        }
+        .main-container {
+          padding: 14px 20px;
+        }
+        .progress-bar,
+        .stats {
+          margin-bottom: 14px;
+        }
+        .stat-card {
+          padding: 6px 22px;
+        }
+        .stat-label {
+          margin-bottom: 0;
+        }
+        .stat-value {
+          font-size: 1.4em;
+        }
+        .card {
+          height: max(220px, calc(100vh - 290px));
+        }
+        .card-container {
+          margin-bottom: 18px;
+        }
+        .control-btn {
+          padding: 14px 26px;
+        }
+      }
+
       @media (max-width: 768px) {
+        .header h1 {
+          padding-left: 70px;
+          font-size: 1.3em;
+        }
+        .controls {
+          gap: 10px;
+        }
+
         .settings-section {
           margin: 15px;
           padding: 20px;
           width: calc(100% - 30px);
-          margin-top: 30px;
+          margin-top: 74px;
         }
 
         .welcome-icon {
@@ -515,7 +606,8 @@
         }
 
         .welcome-title {
-          font-size: 2em;
+          font-size: 1.7em;
+          word-break: keep-all;
         }
 
         .welcome-subtitle {
@@ -557,7 +649,7 @@
         }
 
         .control-btn {
-          padding: 15px 25px;
+          padding: 13px 18px;
           font-size: 1em;
         }
 
@@ -572,6 +664,7 @@
     </style>
   </head>
   <body>
+    <a href="index.html" class="exit-link">나가기</a>
     <div class="header">
       <h1>📚 영어 단어 플래시카드</h1>
     </div>
@@ -641,6 +734,7 @@
       <div class="controls">
         <button class="control-btn btn-prev" onclick="prevCard()">◀ 이전</button>
         <button class="control-btn btn-bookmark" id="bookmarkBtn" onclick="toggleBookmark()">⭐ 북마크</button>
+        <button class="control-btn btn-only" id="onlyBtn" onclick="toggleOnlyBookmarked()">북마크만 보기</button>
         <button class="control-btn btn-shuffle" onclick="shuffleCards()">🔀 섞기</button>
         <button class="control-btn btn-next" onclick="nextCard()">다음 ▶</button>
       </div>
@@ -655,9 +749,11 @@
       const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1jri673HYqudaNavunCoziG74-l6u4oBRmk0Aa-QREF8/edit?gid=0#gid=0";
       // 예시: const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1L6rFxQbV9a3bUZvpN-yPJHKoZzTWG0YM-iWFNdH_abc/edit';
 
-      let words = [];
+      let allWords = []; // 시트에서 불러온 전체 단어
+      let words = []; // 지금 보고 있는 단어
       let currentIndex = 0;
-      let bookmarked = new Set();
+      let bookmarked = new Set(); // 순서가 바뀌어도 유지되게 단어 자체를 저장
+      let onlyBookmarked = false;
       let isFlipped = false;
 
       function showMessage(text) {
@@ -717,21 +813,12 @@
           }
 
           const text = await response.text();
-          const lines = text.split("\n").filter((line) => line.trim());
+          const rows = parseCsv(text);
+          if (rows.length > 0 && isHeaderRow(rows[0])) rows.shift();
 
-          words = lines
-            .slice(1)
-            .map((line) => {
-              const parts = line.split(",");
-              if (parts.length >= 2) {
-                return {
-                  word: parts[0].trim().replace(/"/g, ""),
-                  meaning: parts[1].trim().replace(/"/g, ""),
-                };
-              }
-              return null;
-            })
-            .filter((w) => w && w.word && w.meaning);
+          words = rows
+            .map((row) => ({ word: (row[0] || "").trim(), meaning: (row[1] || "").trim() }))
+            .filter((w) => w.word && w.meaning);
 
           if (words.length === 0) {
             alert("데이터가 없습니다. 스프레드시트에 단어를 입력해주세요.\nA열: 영어단어, B열: 한글뜻");
@@ -745,6 +832,47 @@
         }
       }
 
+      // 따옴표 안의 쉼표와 줄바꿈까지 처리하는 CSV 읽기
+      function parseCsv(text) {
+        const rows = [];
+        let row = [];
+        let cell = "";
+        let quoted = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (quoted) {
+            if (ch !== '"') cell += ch;
+            else if (text[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else quoted = false;
+          } else if (ch === '"') quoted = true;
+          else if (ch === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\n") {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else if (ch !== "\r") cell += ch;
+        }
+        if (cell || row.length) {
+          row.push(cell);
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      // 첫 줄이 "영어단어, 한글뜻" 같은 제목일 때만 건너뛴다.
+      function isHeaderRow(row) {
+        const clean = (value) => (value || "").replace(/\s/g, "").toLowerCase();
+        return (
+          ["영어", "영어단어", "영단어", "단어", "english", "word"].includes(clean(row[0])) &&
+          ["뜻", "한글뜻", "한글", "의미", "한국어", "korean", "meaning"].includes(clean(row[1]))
+        );
+      }
+
       function extractSheetId(url) {
         const match = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
         return match ? match[1] : null;
@@ -754,6 +882,9 @@
         document.getElementById("settingsSection").style.display = "none";
         document.getElementById("mainContainer").style.display = "block";
         document.querySelector(".header").classList.add("show");
+        allWords = words;
+        bookmarked.clear();
+        onlyBookmarked = false;
         currentIndex = 0;
         updateCard();
         updateStats();
@@ -762,9 +893,15 @@
       function updateCard() {
         if (words.length === 0) return;
 
+        // 돌아가는 동안 다음 단어의 뜻이 보이지 않도록 바로 앞면으로 돌린다.
         const card = document.getElementById("flashcard");
-        card.classList.remove("flipped");
-        isFlipped = false;
+        if (isFlipped) {
+          card.style.transition = "none";
+          card.classList.remove("flipped");
+          void card.offsetWidth;
+          card.style.transition = "";
+          isFlipped = false;
+        }
 
         const word = words[currentIndex];
         document.getElementById("wordText").textContent = word.word;
@@ -772,13 +909,17 @@
         document.getElementById("cardIndex").textContent = `${currentIndex + 1} / ${words.length}`;
 
         const bookmarkBtn = document.getElementById("bookmarkBtn");
-        if (bookmarked.has(currentIndex)) {
+        if (bookmarked.has(word)) {
           bookmarkBtn.classList.add("active");
           bookmarkBtn.textContent = "❤️ 북마크됨";
         } else {
           bookmarkBtn.classList.remove("active");
           bookmarkBtn.textContent = "⭐ 북마크";
         }
+
+        const onlyBtn = document.getElementById("onlyBtn");
+        onlyBtn.classList.toggle("active", onlyBookmarked);
+        onlyBtn.textContent = onlyBookmarked ? "전체 보기" : "북마크만 보기";
 
         updateStats();
       }
@@ -809,13 +950,35 @@
       }
 
       function toggleBookmark() {
-        if (bookmarked.has(currentIndex)) {
-          bookmarked.delete(currentIndex);
+        const word = words[currentIndex];
+        if (bookmarked.has(word)) {
+          bookmarked.delete(word);
           showMessage("북마크 해제");
+          if (onlyBookmarked) {
+            words = words.filter((w) => w !== word);
+            if (words.length === 0) {
+              onlyBookmarked = false;
+              words = allWords;
+              currentIndex = 0;
+              showMessage("북마크가 없어서 전체 단어로 돌아갑니다");
+            }
+            currentIndex = Math.min(currentIndex, words.length - 1);
+          }
         } else {
-          bookmarked.add(currentIndex);
+          bookmarked.add(word);
           showMessage("북마크 추가");
         }
+        updateCard();
+      }
+
+      function toggleOnlyBookmarked() {
+        if (!onlyBookmarked && bookmarked.size === 0) {
+          showMessage("북마크한 단어가 없습니다");
+          return;
+        }
+        onlyBookmarked = !onlyBookmarked;
+        words = onlyBookmarked ? allWords.filter((w) => bookmarked.has(w)) : allWords;
+        currentIndex = 0;
         updateCard();
       }
 
@@ -825,13 +988,12 @@
           [words[i], words[j]] = [words[j], words[i]];
         }
         currentIndex = 0;
-        bookmarked.clear();
         updateCard();
         showMessage("카드를 섞었습니다!");
       }
 
       document.addEventListener("keydown", (e) => {
-        if (document.getElementById("mainContainer").style.display === "none") return;
+        if (words.length === 0) return;
 
         if (e.key === " ") {
           e.preventDefault();

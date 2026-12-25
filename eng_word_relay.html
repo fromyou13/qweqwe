@@ -27,14 +27,14 @@
       }
     </style>
   </head>
-  <body class="bg-[#f1f5f9] min-h-screen flex items-center justify-center p-6 text-slate-800" onclick="focusInput()">
-    <div class="flex gap-6 w-full max-w-5xl h-[700px]">
+  <body class="bg-[#f1f5f9] min-h-screen flex items-center justify-center p-3 md:p-6 text-slate-800" onclick="focusInput()">
+    <div class="flex flex-col md:flex-row gap-6 w-full max-w-5xl md:h-[calc(100vh-3rem)] md:max-h-[700px]">
       <!-- 왼쪽: 메인 게임 섹션 -->
-      <div class="flex-1 bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white relative overflow-hidden flex flex-col">
+      <div class="h-[calc(100vh-1.5rem)] max-h-[700px] md:h-auto md:max-h-none md:flex-1 min-w-0 bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white relative overflow-hidden flex flex-col">
         <!-- 게임 헤더 -->
-        <div class="p-8 pb-4 flex justify-between items-end">
+        <div class="p-5 md:p-8 pb-4 md:pb-4 flex justify-between items-end gap-3">
           <div class="flex flex-col gap-1">
-            <div class="flex items-center gap-2 text-indigo-600 font-black text-3xl tracking-tight">
+            <div class="flex items-center gap-2 text-indigo-600 font-black text-xl md:text-3xl tracking-tight whitespace-nowrap">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="28"
@@ -53,14 +53,17 @@
             </div>
             <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Word Mission</p>
           </div>
-          <div class="bg-indigo-50 px-6 py-3 rounded-2xl text-right border border-indigo-100">
-            <div class="text-[10px] uppercase tracking-widest font-black text-indigo-400 mb-1">Total Score</div>
-            <div id="display-score" class="text-3xl font-black text-indigo-600 leading-none">0</div>
+          <div class="flex items-stretch gap-3">
+            <a href="index.html" class="flex items-center px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-black whitespace-nowrap">나가기</a>
+            <div class="bg-indigo-50 px-4 md:px-6 py-3 rounded-2xl text-right border border-indigo-100">
+              <div class="text-[10px] uppercase tracking-widest font-black text-indigo-400 mb-1 whitespace-nowrap">Total Score</div>
+              <div id="display-score" class="text-3xl font-black text-indigo-600 leading-none">0</div>
+            </div>
           </div>
         </div>
 
         <!-- 메인 게임 영역 -->
-        <div class="flex-1 flex flex-col items-center justify-center px-12 relative">
+        <div class="flex-1 flex flex-col items-center justify-center px-5 md:px-12 relative">
           <!-- 오버레이: 시작/종료 -->
           <div
             id="overlay"
@@ -197,7 +200,7 @@
       </div>
 
       <!-- 오른쪽: 사이드바 히스토리 -->
-      <div class="w-80 bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white flex flex-col overflow-hidden">
+      <div class="w-full h-80 md:h-auto md:w-80 bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white flex flex-col overflow-hidden">
         <div class="p-8 border-b border-slate-50 flex items-center justify-between bg-slate-50/50">
           <div class="flex items-center gap-2 text-slate-900 font-black text-lg tracking-tight">
             <svg
@@ -333,6 +336,8 @@
 
       function updateWordDisplay() {
         wordDisplay.innerHTML = "";
+        // 긴 단어도 한 줄에 들어가도록 글자 수에 맞춰 줄인다.
+        wordDisplay.style.fontSize = `min(6rem, ${Math.round(780 / currentWord.length)}px, ${Math.round(105 / currentWord.length)}vw)`;
         currentWord.split("").forEach((char, i) => {
           const span = document.createElement("span");
           span.innerText = char;

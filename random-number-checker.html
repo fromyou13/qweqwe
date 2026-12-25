@@ -54,7 +54,8 @@
         }
 
         .header h1 {
-            font-size: 2.5em;
+            font-size: clamp(1.5em, 2.1vw, 2.2em);
+            white-space: nowrap;
             background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -493,7 +494,7 @@
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
-            max-height: 300px;
+            max-height: min(300px, 40vh);
             overflow-y: auto;
         }
 
@@ -519,6 +520,72 @@
             font-weight: bold;
             font-size: 1.1em;
         }
+
+        /* 제목의 글자 그라데이션이 이모지까지 칠하지 않게 한다. */
+        .header h1 .emoji {
+            -webkit-text-fill-color: initial;
+        }
+
+        .sidebar-header {
+            position: relative;
+        }
+
+        .exit-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: #eef3f8;
+            color: #2e5f9e;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .history-result {
+            white-space: nowrap;
+        }
+
+        @media (max-height: 800px) {
+            .modal {
+                padding: 22px 32px;
+            }
+            .modal-header,
+            .modal-message {
+                margin-bottom: 14px;
+            }
+            .modal-icon {
+                font-size: 2.2em;
+                margin-bottom: 0;
+            }
+        }
+
+        /* 휴대폰: 번호 입력을 위에, 결과 기록을 아래에 둔다. */
+        @media (max-width: 860px) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+            .main-section {
+                order: -1;
+                flex: none;
+                padding: 24px 20px;
+            }
+            .sidebar {
+                flex: none;
+                height: auto;
+                min-height: 260px;
+            }
+            .game-info-grid {
+                gap: 8px;
+            }
+            .check-section {
+                margin-bottom: 20px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -526,6 +593,7 @@
         <!-- 사이드바 (왼쪽) -->
         <div class="sidebar">
             <div class="sidebar-header">
+                <a href="index.html" class="exit-link">나가기</a>
                 <h2>결과 기록</h2>
                 <div class="sidebar-stats">
                     <div class="sidebar-stat">
@@ -551,7 +619,7 @@
             <!-- 설정 화면 -->
             <div class="setup-screen" id="setupScreen">
                 <div class="header">
-                    <h1>🎯 랜덤 당첨 뽑기</h1>
+                    <h1><span class="emoji">🎯</span> 랜덤 당첨 뽑기</h1>
                     <p>참가자 수와 당첨자 수를 설정하세요</p>
                 </div>
 

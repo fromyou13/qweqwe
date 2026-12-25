@@ -2,7 +2,7 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <title>포켓몬 도감 - 검색 레이아웃 수정</title>
+    <title>포켓몬 도감</title>
     <link rel="icon" href="favicons/pokemon.svg" type="image/svg+xml" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -73,9 +73,12 @@
       }
       .modal-content {
         background: white;
-        padding: 40px;
+        padding: min(40px, 3.5vh);
         border-radius: 40px;
         text-align: center;
+        box-sizing: border-box;
+        max-height: 96vh;
+        overflow-y: auto;
         box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
         border: 6px solid #fbbf24;
         max-width: 520px;
@@ -158,6 +161,7 @@
             class="bg-gray-50 border-2 border-gray-100 focus:border-blue-400 rounded-full px-6 py-2 w-72 outline-none shadow-inner"
           />
           <button onclick="startSearch()" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-2 rounded-full font-bold shadow-md">검색</button>
+          <a href="index.html" class="bg-gray-100 hover:bg-gray-200 text-gray-600 px-5 py-2 rounded-full font-bold flex items-center whitespace-nowrap">나가기</a>
         </div>
       </div>
     </header>
@@ -191,10 +195,10 @@
     <div id="image-modal" class="modal hidden" onclick="closeModal()">
       <div class="modal-content" onclick="event.stopPropagation()">
         <span class="absolute top-4 right-8 text-5xl cursor-pointer text-gray-300 hover:text-red-500 font-light" onclick="closeModal()">&times;</span>
-        <img id="modal-img" src="" class="mx-auto w-80 h-80 object-contain drop-shadow-2xl" alt="확대" />
-        <h3 id="modal-name" class="mt-4 text-5xl font-black text-gray-800 tracking-tighter"></h3>
-        <div id="modal-types" class="flex justify-center gap-3 mt-6"></div>
-        <div id="modal-stats" class="grid grid-cols-2 gap-y-3 gap-x-8 mt-10 bg-yellow-50 p-8 rounded-[2.5rem] border-2 border-yellow-100"></div>
+        <img id="modal-img" src="" class="mx-auto object-contain drop-shadow-2xl" style="width: min(20rem, 34vh); height: min(20rem, 34vh)" alt="확대" />
+        <h3 id="modal-name" class="mt-[1.5vh] text-5xl font-black text-gray-800 tracking-tighter"></h3>
+        <div id="modal-types" class="flex justify-center gap-3 mt-[2vh]"></div>
+        <div id="modal-stats" class="grid grid-cols-2 gap-y-3 gap-x-8 mt-[3vh] bg-yellow-50 px-8 py-[3vh] rounded-[2.5rem] border-2 border-yellow-100"></div>
       </div>
     </div>
 
@@ -244,7 +248,7 @@
 
       function renderPokemonDetails(data) {
         document.getElementById("modal-types").innerHTML = data.types
-          .map((t) => `<span class="px-5 py-1.5 rounded-full text-white font-black text-sm uppercase ${t.className}">${t.name}</span>`)
+          .map((t) => `<span class="px-5 py-1.5 rounded-full text-white font-black text-sm uppercase ${t.className.toLowerCase()}">${t.name}</span>`)
           .join(" ");
 
         document.getElementById("modal-stats").innerHTML = data.stats
@@ -360,6 +364,10 @@
         currentPage = 1;
         updateView();
       }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
 
       init();
     </script>

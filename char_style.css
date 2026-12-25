@@ -384,3 +384,84 @@ textarea::placeholder {
     padding: 12px 25px;
   }
 }
+
+.exit-link {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 10px 20px;
+  border: 2px solid #8b5a2b;
+  background: #fdfbf7;
+  color: #8b5a2b;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.exit-link:hover {
+  background: #8b5a2b;
+  color: #f4e7d7;
+}
+
+@media (max-width: 1100px) {
+  body {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .exit-link {
+    position: static;
+    align-self: flex-start;
+  }
+}
+
+/* 크롬북처럼 낮은 화면: 버튼까지 한 화면에 보이게 줄인다. */
+@media (min-width: 769px) and (max-height: 940px) {
+  .container {
+    padding: 26px 40px 22px;
+  }
+
+  .header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .header h1 {
+    font-size: 2em;
+    margin-bottom: 0;
+  }
+
+  .decoration {
+    display: none;
+  }
+
+  .textarea-wrapper {
+    margin-bottom: 14px;
+  }
+
+  textarea {
+    display: block;
+    min-height: max(160px, calc(100vh - 430px));
+  }
+
+  .stats-container {
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    padding: 8px 25px;
+  }
+
+  .stat-label {
+    margin-bottom: 2px;
+  }
+
+  .button-group {
+    margin-top: 14px;
+    padding-top: 18px;
+  }
+
+  .btn {
+    padding: 9px 35px;
+  }
+}
